@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <div class="DivStyle">
+    <div class="ind">
+      <p id="title">Khinkali clicker !</p>
+    </div>
+    <div class="ind">
+      <p id="num">0</p>
+    </div>
+    <div class="ind">
+      <p id="plus">+1</p>
+    </div>
+    <div class="ind">
+      <img src="https://cdn3.emoji.gg/emojis/5742-khinkali.png">
+    </div>
+    <div class="ind1">
+      <label>Disable Styling graph</label>
+      <input type="checkbox" class="checkbox">
+    </div>
+    <br>
+  </div>
+  <div class="ind">
+    <p id="Credit">Created with : KLICKERO 1.0</p>
+  </div>
+  <div class="Index">
+    <div>
+      <h1>Pyramid of Settings</h1>
+    </div>
+    <div>
+      <label for="Tf">Title font-size</label>
+      <input type="range" name="Tf" id="Tf" min="30" max="50" value="50" class="I1">
+      <input type="color" class="IC1">
+    </div>
+    <div>
+      <label for="Cf">Click-number font-size</label>
+      <input type="range" name="Cf" id="Cf" min="20" max="40" class="I2" value="40">
+      <input type="color" class="IC2">
+    </div>
+    <div>
+      <label for="Pf">Click-number-plus font-size</label>
+      <input type="range" name="Pf" id="Pf" min="20" max="30" class="I3" value="30">
+      <input type="color" class="IC3">
+    </div>
+    <div><strong><button class="Bold">Bold</button></strong></div>
+    <div><button class="Italic">Italic</button></div>
+    <hr>
+    <div><button class="btn">Apply</button></div>
+  </div>
+  <script>
+    let ISIT = false
+    let ISB = false
+    let ISD = false
+    const DivStyle = document.querySelector(".DivStyle")
+    const INDEX = document.querySelector(".Index")
+    const title = document.querySelector("#title")
+    title.style.fontSize = "50px"
+    const btn = document.querySelector(".btn")
+    const Italic = document.querySelector(".Italic")
+    const CheckBox = document.querySelector(".checkbox")
+    const Bold = document.querySelector(".Bold")
+    title.innerHTML = localStorage.getItem("Title")
+    let time = 10;
+    const num = document.querySelector("#num")
+    let clicks = 0
+    let clicks1 = 2
+    const img = document.querySelector("img")
+    img.src = localStorage.getItem("src")
+    const p2 = document.querySelector("#plus")
+    img.addEventListener("click", function () {
+      clicks += 1
+      if (clicks >= clicks1 / 2) {
+        clicks += clicks1 / 2
+        clicks1 += 2
+        num.innerHTML = `${clicks}`
+        p2.innerHTML = `+${clicks1 / 2}`
+      }
+      if (img.classList != "p") {
+        img.classList.add("p")
+      }
+      setTimeout(function () { img.classList.remove("p") }, 100)
+      if (p2.classList != "plus") {
+        p2.classList.add("plus")
+      }
+      setTimeout(function () {
+        p2.classList.remove('plus')
+      }, 300)
+
+    })
+    btn.addEventListener("click", function () {
+      const I1 = document.querySelector(".I1")
+      const I1V = I1.value
+      const I2 = document.querySelector(".I2")
+      const I2V = I2.value
+      const I3 = document.querySelector(".I3")
+      const IC1 = document.querySelector(".IC1")
+      const IC1V = IC1.value
+      const IC2 = document.querySelector(".IC2")
+      const IC2V = IC2.value
+      const IC3 = document.querySelector(".IC3")
+      const IC3V = IC3.value
+      title.style.fontSize = I1V + "px"
+      title.style.color = IC1V
+      num.style.fontSize = I2V + "px"
+      num.style.color = IC2V
+      p2.style.fontSize = IC3V + "px"
+      p2.style.color = IC3V
+    })
+    Italic.addEventListener("click", function () {
+      if (ISIT) {
+        DivStyle.style.fontStyle = "normal"
+        ISIT = false
+      }
+      else {
+        DivStyle.style.fontStyle = "italic"
+        ISIT = true
+      }
+    })
+
+    Bold.addEventListener("click", function () {
+      if (ISB) {
+        DivStyle.style.fontWeight = "normal"
+        ISB = false
+      }
+      else {
+        DivStyle.style.fontWeight = "bold"
+        ISB = true
+      }
+    })
+    CheckBox.addEventListener("click", function () {
+      if (ISD) {
+        INDEX.style.display = "inline"
+        ISD = false
+      }
+      else {
+        INDEX.style.display = "none"
+        ISD = true
+      }
+    })
+  </script>
+  <style>
+    #Credit {
+      font-size: 20px;
+      opacity: 50%;
+
+    }
+
+    img {
+      width: 200px;
+      height: 200px;
+      padding: 20px;
+    }
+
+    #plus {
+      opacity: 0%;
+
+    }
+
+    div {
+      display: flex;
+      justify-content: space-evenly;
+    }
+
+    body {
+      margin: 0;
+      font-family: Geneva, Verdana, sans-serif, sans-serif;
+      background-color: white;
+    }
+
+    .p {
+      animation: p 100ms ease-in-out;
+    }
+
+    @keyframes p {
+      0% {}
+
+      50% {
+        scale: 1.2
+      }
+
+      100% {
+        scale: 1
+      }
+
+    }
+
+    .plus {
+      animation: plus 300ms ease-in-out;
+    }
+
+    @keyframes plus {
+      0% {}
+
+      50% {
+        scale: 1.2;
+        opacity: 100%;
+
+      }
+
+      100% {
+        scale: 1;
+        opacity: 0%;
+      }
+    }
+
+    #num {
+      font-size: 40px;
+    }
+
+    #plus {
+      font-size: 30px;
+    }
+
+    .ind {
+      display: flex;
+      justify-items: center;
+    }
+
+    .ind1 {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .Index {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 50px;
+      left: 40px;
+      color: white;
+      background-color: black;
+      border-radius: 8%;
+      width: +10;
+      height: 300px;
+    }
+
+    .btn {
+      font-size: 20px;
+      color: rgb(255, 255, 255);
+      background-color: rgb(0, 0, 0);
+      width: 70px;
+      text-align: center;
+      border: 3px solid rgb(255, 255, 255);
+      border-radius: 8%;
+    }
+
+    label {
+      font-size: 20px;
+    }
+
+    .Bold {
+      font-size: 20px;
+      color: rgb(255, 255, 255);
+      background-color: rgb(0, 0, 0);
+      width: 90px;
+      text-align: center;
+      border: 3px solid rgb(255, 255, 255);
+      border-radius: 8%;
+      font-weight: bold;
+    }
+
+    .Italic {
+      font-size: 20px;
+      color: rgb(255, 255, 255);
+      background-color: rgb(0, 0, 0);
+      font-style: italic;
+      width: 90px;
+      text-align: center;
+      border: 3px solid rgb(255, 255, 255);
+      border-radius: 8%;
+    }
+
+    hr {
+      border: solid white 1px;
+      width: 450px;
+    }
+
+    input[type="range"] {
+      accent-color: #ffffff;
+    }
+
+    input[type="checkbox"] {
+      accent-color: #000000;
+      width: 20px;
+      height: 20px;
+    }
+
+    .DivStyle {
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+</body>
+
+</html>
