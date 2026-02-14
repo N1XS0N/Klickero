@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Klikero Project</title>
 </head>
 
 <body>
@@ -19,7 +19,7 @@
       <p id="plus">+1</p>
     </div>
     <div class="ind">
-      <img src="https://cdn3.emoji.gg/emojis/5742-khinkali.png">
+      <img src="https://cdn3.emoji.gg/emojis/5742-khinkali.png" onerror="error1()">
     </div>
     <div class="ind1">
       <label>Disable Styling graph</label>
@@ -28,7 +28,7 @@
     <br>
   </div>
   <div class="ind">
-    <p id="Credit">Created with : KLICKERO 1.0</p>
+    <p id="Credit">Created with : KLICKERO 1.1 </p>
   </div>
   <div class="Index">
     <div>
@@ -42,45 +42,108 @@
     <div>
       <label for="Cf">Click-number font-size</label>
       <input type="range" name="Cf" id="Cf" min="20" max="40" class="I2" value="40">
-      <input type="color" class="IC2">
+      <input type="color" class="IC2" >
     </div>
     <div>
       <label for="Pf">Click-number-plus font-size</label>
       <input type="range" name="Pf" id="Pf" min="20" max="30" class="I3" value="30">
       <input type="color" class="IC3">
     </div>
+    <div>
+      <label>Image width</label>
+         <input type="range"id="wid" min="150" max="270">
+    </div>
+      <div>
+      <label>Image height</label>
+         <input type="range"id="hei" min="150" max="270">
+    </div>
+     <div>
+      <label for="choices">Script type</label>
+         <select name="choices" id="choice">
+          <option value="1">Standard</option>
+          <option value="2">Advanced</option>
+         </select>
+    </div>
     <div><strong><button class="Bold">Bold</button></strong></div>
+    <br>
     <div><button class="Italic">Italic</button></div>
     <hr>
-    <div><button class="btn">Apply</button></div>
+    <div><button class="btn">Save</button></div>
   </div>
   <script>
+    let Scripttype="1"
     let ISIT = false
     let ISB = false
     let ISD = false
+    let width1=document.querySelector("#wid")
+    let height1=document.querySelector("#hei")
     const DivStyle = document.querySelector(".DivStyle")
     const INDEX = document.querySelector(".Index")
     const title = document.querySelector("#title")
     title.style.fontSize = "50px"
     const btn = document.querySelector(".btn")
+    const choice = document.querySelector("#choice")
     const Italic = document.querySelector(".Italic")
     const CheckBox = document.querySelector(".checkbox")
     const Bold = document.querySelector(".Bold")
     title.innerHTML = localStorage.getItem("Title")
-    let time = 10;
+    let u =localStorage.getItem("Truly2")
+    let html = document.querySelector("body")
+    let I1 = document.querySelector(".I1")
+    let I1V = I1.value
+    let I2 = document.querySelector(".I2")
+    let I2V = I2.value
+    let I3 = document.querySelector(".I3")
+    let I3V = I3.value
+    let IC1 = document.querySelector(".IC1")
+    let IC1V = IC1.value
+    let IC2 = document.querySelector(".IC2")
+    let IC2V = IC2.value
+    let IC3 = document.querySelector(".IC3")
+    let IC3V = IC3.value
     const num = document.querySelector("#num")
     let clicks = 0
     let clicks1 = 2
     const img = document.querySelector("img")
     img.src = localStorage.getItem("src")
     const p2 = document.querySelector("#plus")
+    if(u){
+      let p=localStorage.getItem("style")
+      let s = JSON.parse(p)
+      p2.style.color=s["p21"]["p21color"]
+      IC3.value=s["p21"]["p21color"]
+      p2.style.fontSize=s["p21"]["p21size"]
+      I3.value=s["p21"]["p21size"]
+
+      title.style.color=s["Tit1"]["Tit1color"]
+      IC1.value=s["Tit1"]["Tit1color"]
+
+      title.style.fontSize=s["Tit1"]["Tit1size"]
+      I1.value=s["Tit1"]["Tit1size"]
+
+      num.style.color=s["num1"]["num1color"]
+      IC2.value=s["num1"]["num1color"]
+      num.style.fontSize=s["num1"]["num1size"]
+      I2.value=s["num1"]["num1size"]
+      img.style.width=s["img1"]["img1w"]
+      img.style.height=s["img1"]["img1h"]
+      width1.value=s["img1"]["img1w"]
+      height1.value=s["img1"]["img1h"]
+    }
     img.addEventListener("click", function () {
       clicks += 1
+      if(Scripttype=="2"){
       if (clicks >= clicks1 / 2) {
         clicks += clicks1 / 2
         clicks1 += 2
         num.innerHTML = `${clicks}`
         p2.innerHTML = `+${clicks1 / 2}`
+      }
+    }
+    else{
+        num.innerHTML = `${clicks}`
+        p2.innerHTML = `+1`
+        clicks1=clicks*2
       }
       if (img.classList != "p") {
         img.classList.add("p")
@@ -95,23 +158,48 @@
 
     })
     btn.addEventListener("click", function () {
-      const I1 = document.querySelector(".I1")
-      const I1V = I1.value
-      const I2 = document.querySelector(".I2")
-      const I2V = I2.value
-      const I3 = document.querySelector(".I3")
-      const IC1 = document.querySelector(".IC1")
-      const IC1V = IC1.value
-      const IC2 = document.querySelector(".IC2")
-      const IC2V = IC2.value
-      const IC3 = document.querySelector(".IC3")
-      const IC3V = IC3.value
+      I1V = I1.value
+      I2V = I2.value
+      I3V = I3.value
+      IC1V = IC1.value
+      IC2V = IC2.value
+      IC3V = IC3.value
       title.style.fontSize = I1V + "px"
       title.style.color = IC1V
       num.style.fontSize = I2V + "px"
       num.style.color = IC2V
-      p2.style.fontSize = IC3V + "px"
+      p2.style.fontSize = I3V + "px"
       p2.style.color = IC3V
+      img.style.width=width1.value+"px"
+      img.style.height=height1.value+"px"
+ let stylization = {
+        p21: {
+          p21color: IC3V,
+          p21size: I3V + "px"
+        },
+        num1: {
+          num1color: IC2V,
+          num1size: I2V + "px",
+        },
+        Tit1: {
+          Tit1color: IC1V,
+          Tit1size: I1V + "px",
+        },
+        img1:{
+          img1w:width1.value+"px",
+          img1h:height1.value+"px",
+        }
+      }
+      localStorage.setItem("Title", title.innerHTML)
+      localStorage.setItem("src", img.src)
+      localStorage.setItem("style",JSON.stringify(stylization))
+      localStorage.setItem("Truly2", true)
+      if(choice.value =="1"){
+        Scripttype="1"
+      }
+      else{
+        Scripttype="2"
+      }
     })
     Italic.addEventListener("click", function () {
       if (ISIT) {
@@ -144,12 +232,15 @@
         ISD = true
       }
     })
+    function error1() {
+      img.src = "https://cdn3.emoji.gg/emojis/5742-khinkali.png"
+    }
   </script>
   <style>
     #Credit {
       font-size: 20px;
       opacity: 50%;
-
+       font-family:monospace,sans-serif;
     }
 
     img {
@@ -160,7 +251,7 @@
 
     #plus {
       opacity: 0%;
-
+       font-family:monospace,sans-serif;
     }
 
     div {
@@ -170,7 +261,7 @@
 
     body {
       margin: 0;
-      font-family: Geneva, Verdana, sans-serif, sans-serif;
+      font-family:monospace,sans-serif;
       background-color: white;
     }
 
@@ -212,10 +303,12 @@
 
     #num {
       font-size: 40px;
+       font-family:monospace,sans-serif;
     }
 
     #plus {
       font-size: 30px;
+       font-family:monospace,sans-serif;
     }
 
     .ind {
@@ -233,13 +326,13 @@
       display: flex;
       flex-direction: column;
       position: absolute;
-      top: 50px;
+      top: 200px;
       left: 40px;
       color: white;
       background-color: black;
-      border-radius: 8%;
       width: +10;
-      height: 300px;
+      height: 380px;
+      margin: 0;
     }
 
     .btn {
@@ -250,6 +343,7 @@
       text-align: center;
       border: 3px solid rgb(255, 255, 255);
       border-radius: 8%;
+       font-family:monospace,sans-serif;
     }
 
     label {
@@ -265,6 +359,7 @@
       border: 3px solid rgb(255, 255, 255);
       border-radius: 8%;
       font-weight: bold;
+       font-family:monospace,sans-serif;
     }
 
     .Italic {
@@ -276,11 +371,23 @@
       text-align: center;
       border: 3px solid rgb(255, 255, 255);
       border-radius: 8%;
+       font-family:monospace,sans-serif;
     }
-
+option{
+  font-family:monospace,sans-serif;
+  background-color: #000000;
+  color: white;
+  border: solid rgb(255, 255, 255);
+}
+select{
+  font-family:monospace,sans-serif;
+  background-color: #000000;
+  color: white;
+    border: solid rgb(255, 255, 255);
+}
     hr {
       border: solid white 1px;
-      width: 450px;
+      width: 500px;
     }
 
     input[type="range"] {

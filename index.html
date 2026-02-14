@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KLIKERO</title>
+    <title>KLIKERO Main page</title>
 </head>
 
 <body>
     <section>
         <div class="div2">
-            <h1 class="Title">KLICKERO 1.0</h1>
+            <h1 class="Title">KLICKERO 1.1</h1>
         </div>
         <div class="div1"><input type="text" class="Title2" placeholder="Title"></div>
         <br>
@@ -22,23 +22,23 @@
         <div class="Div2">
             <p>Created by : N1XS0N
             </p>
-            <p>Klickero 1.0 </p>
+            <p>Klickero 1.1 </p>
         </div>
         <div class="Div2">
-            <p>More stuff ⬇⬇
+            <p>MY GAMES:
             </p>
             <a href="https://n1xs0n.github.io/Khinkali-clicker-/">Khinakli clicker!
         </div>
     </footer>
     <style>
         body {
-            font-family: Klickero Regular;
+            font-family: monospace;
             margin: 0
         }
 
         input {
             font-size: 40px;
-            font-family: Klickero Regular;
+            font-family:monospace;
             color: rgb(0, 0, 0);
             text-align: center;
             border: 5px solid rgb(0, 0, 0);
@@ -66,7 +66,7 @@
         }
 
         button {
-            font-family: Klickero Regular;
+            font-family:monospace;
             font-size: 30px;
             color: rgb(0, 0, 0);
             background-color: white;
@@ -75,10 +75,6 @@
             border: 5px solid rgb(0, 0, 0);
         }
 
-        @font-face {
-            font-family: Klickero Regular;
-            src: url(BBHSansHegarty-Regular.ttf);
-        }
 
         section {
             height: 600px;
@@ -121,14 +117,22 @@
     <script>
         const Titleinpt = document.querySelector(".Title2")
         const srcinpt = document.querySelector(".src")
+       let t=localStorage.getItem("Hav")
+       console.log(t)
+       if(t){
+        let x=localStorage.getItem("Title")
+        let y=localStorage.getItem("src")
+        Titleinpt.value=x
+        srcinpt.value=y
+       }
+    srcinpt.innerHTML=String(localStorage.getItem("src"))
         const btn = document.querySelector("button")
         btn.addEventListener("click", function () {
             const TitleinptV = Titleinpt.value
             const srcinptV = srcinpt.value
             localStorage.setItem("Title", TitleinptV)
-            console.log(localStorage.getItem("Title"))
             localStorage.setItem("src", srcinptV)
-            console.log(localStorage.getItem("src"))
+            localStorage.setItem("Hav", true)
             window.location = "Klikero.html"
         })
     </script>
